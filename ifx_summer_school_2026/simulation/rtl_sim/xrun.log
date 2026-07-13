@@ -1,0 +1,138 @@
+xrun(64): 24.09-s005: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s005: Started on Jul 13, 2026 at 09:11:10 EEST
+xrun
+	-top TOP_TB
+	-gui
+	-f run.args
+		-64bit
+		+incdir+/home/student25/ifx_summer_school_2026
+		+incdir+/home/student25/ifx_summer_school_2026/source
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/rtl
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/rtl/tb
+		-sv
+		-gui
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/register_block.sv
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/Synchroniser.sv
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/MUX16.sv
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/PWM.sv
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Timer.sv
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Core.sv
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/TOP.sv
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/tb/*.sv
+		-access rwc
+		-linedebug
+		-uvm
+		-uvmlinedebug
+		-coverage all
+		-covoverwrite
+		-timescale 1ns/1ps
+		-errormax 2
+		-ALLOWREDEFINITION
+xrun: *W,BADPRF: The -linedebug option may have an adverse performance impact.
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/register_block.sv
+	module worklib.register_block:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/Synchroniser.sv
+	module worklib.Synchroniser:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/MUX16.sv
+	module worklib.MUX16:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/PWM.sv
+	module worklib.PWM:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Timer.sv
+	module worklib.Counter_Timer:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Core.sv
+	module worklib.Counter_Core:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/TOP.sv
+	module worklib.TOP:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/tb/TOP_TB.sv
+	module worklib.TOP_TB:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/tb/rb_tb.sv
+	module worklib.rb_tb:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026 given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/rtl given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/rtl/tb given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 4
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		TOP_TB
+
+	Extracting FSMs for coverage:
+		worklib.register_block
+		worklib.MUX16
+		worklib.Synchroniser
+		worklib.PWM
+		worklib.Counter_Timer
+		worklib.Counter_Core
+		worklib.TOP
+		worklib.TOP_TB
+	Total FSMs extracted = 0
+	Building instance overlay tables: .................... Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
+	Generating native compiled code:
+		worklib.Counter_Timer:sv <0x706f404e>
+			streams:  20, words: 14968
+		worklib.PWM:sv <0x4e8892bc>
+			streams:  16, words: 11357
+		worklib.Counter_Core:sv <0x3fddb9a0>
+			streams:  14, words: 13591
+		worklib.Synchroniser:sv <0x4760b7ea>
+			streams:   4, words:  1648
+		worklib.MUX16:sv <0x6dcb8173>
+			streams:   1, words:  8272
+		worklib.register_block:sv <0x534bd51e>
+			streams:  18, words: 15568
+		worklib.TOP:sv <0x5a3a96d2>
+			streams:  29, words: 13346
+		worklib.TOP_TB:sv <0x41f83ebb>
+			streams:  25, words: 32733
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 8       8
+		Registers:              75      75
+		Scalar wires:           51       -
+		Vectored wires:         37       -
+		Always blocks:          16      16
+		Initial blocks:          2       2
+		Cont. assignments:       9       9
+		Pseudo assignments:     57       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.TOP_TB:sv
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /opt/cadence/installs/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> source /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create -shm TOP_TB.input1_i_tb TOP_TB.wr_en_i_tb TOP_TB.wdata_i_tb TOP_TB.rstn_i_tb TOP_TB.rdata_o_tb TOP_TB.out_o_tb TOP_TB.clk_i_tb TOP_TB.addr_i_tb TOP_TB.acc_en_i_tb
+Created probe 1
+xcelium> run
+Simulation stopped via $stop(1) at time 240 NS + 0
+xcelium> 
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  TOP_TB(TOP_TB)
+  scope    :  scope
+  testname :  test
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_7176b1a8_00000000.ucm
+  data               :  ./cov_work/scope/test/icc_7176b1a8_00000000.ucd
+TOOL:	xrun(64)	24.09-s005: Exiting on Jul 13, 2026 at 09:12:45 EEST  (total: 00:01:35)

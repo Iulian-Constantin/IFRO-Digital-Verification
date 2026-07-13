@@ -1,0 +1,29 @@
+
+-64bit
+
++incdir+${proj_root}
++incdir+${proj_root}/source
++incdir+${proj_root}/source/sv/rtl
++incdir+${proj_root}/source/sv/rtl/tb
+-sv
+-gui
+// RTL compilation files
+${proj_root}/source/sv/rtl/register_block.sv
+${proj_root}/source/sv/rtl/Synchroniser.sv
+${proj_root}/source/sv/rtl/MUX16.sv
+${proj_root}/source/sv/rtl/PWM.sv
+${proj_root}/source/sv/rtl/Counter_Timer.sv
+${proj_root}/source/sv/rtl/Counter_Core.sv
+${proj_root}/source/sv/rtl/TOP.sv
+${proj_root}/source/sv/rtl/tb/*.sv
+-access rwc
+-linedebug
+-uvm
+-uvmlinedebug
+-coverage all
+-covoverwrite
+-timescale 1ns/1ps
+-errormax 2
+-ALLOWREDEFINITION
+
+

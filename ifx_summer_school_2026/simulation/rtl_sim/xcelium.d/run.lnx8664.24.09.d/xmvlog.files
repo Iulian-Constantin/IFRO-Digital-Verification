@@ -1,0 +1,13 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+/home/student25/ifx_summer_school_2026/source/sv/rtl/register_block.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/Synchroniser.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/MUX16.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/PWM.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Timer.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Core.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/TOP.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/tb/TOP_TB.sv
+/home/student25/ifx_summer_school_2026/source/sv/rtl/tb/rb_tb.sv
