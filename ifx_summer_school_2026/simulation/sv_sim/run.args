@@ -18,7 +18,7 @@
 -sv
 -gui
 // RTL compilation files
-${proj_root}/source/rtl/*.sv
+${proj_root}/source/sv/rtl/*.sv
 
 // SV env compilation files
 ${proj_root}/source/sv/timer_tb/include/env/ifx_dig_defines.svh
