@@ -1,0 +1,2 @@
+#e1(14Jul2026:12:24:30): source ./xcelium.d/env.d/env.history.14Jul2026_12_24_30
+s1(14Jul2026:12:24:30):  xrun +UVM_TESTNAME=ifx_dig_hello_world -svseed 1234 -gui -f run.args 

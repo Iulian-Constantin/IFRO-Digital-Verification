@@ -94,7 +94,7 @@ module ifx_dig_top;
 
   // TODO DAY1: Complete generate_clock task and use it to generate the system clock with a frequency of 40 MHz
   initial begin
-    clk_i_w = 0;
+    clk = 0;
     generate_clock("ns", 25); 
   end
 
@@ -104,15 +104,15 @@ module ifx_dig_top;
     begin 
       if (time_unit == "ns") begin
         forever begin
-          #(period/2) clk_i_w = ~clk_i_w;
+          #(period/2) clk = ~clk;
         end
       end else if (time_unit == "us") begin
         forever begin
-          #(period*1000/2) clk_i_w = ~clk_i_w;
+          #(period*1000/2) clk = ~clk;
         end
       end else if (time_unit == "ms") begin
         forever begin
-          #(period*1000000/2) clk_i_w = ~clk_i_w;
+          #(period*1000000/2) clk = ~clk;
         end
       end
     end

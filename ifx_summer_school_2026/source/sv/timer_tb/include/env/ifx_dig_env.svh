@@ -34,6 +34,7 @@ class ifx_dig_env extends uvm_env;
 
     data_bus_uvc_agt              = ifx_dig_data_bus_uvc_agent::type_id::create("data_bus_uvc_agt", this);
 
+    `uvm_info(get_name(), "ENV build_phase done", UVM_LOW)
   endfunction : build_phase
 
 
@@ -46,7 +47,7 @@ class ifx_dig_env extends uvm_env;
 
     // TODO DAY5: Connect the TLM ports of the data bus monitor to the corresponding TLM export in the scoreboard
 
-
+    `uvm_info(get_name(), "ENV connect_phase done", UVM_LOW)
   endfunction : connect_phase
 
 
@@ -55,13 +56,16 @@ class ifx_dig_env extends uvm_env;
 
   task reset_phase(uvm_phase phase);
     super.reset_phase(phase);
+
+    `uvm_info(get_name(), "ENV reset_phase done", UVM_LOW)
+
   endtask : reset_phase
 
   task run_phase(uvm_phase phase);
     super.run_phase(phase);
     `uvm_info (get_type_name(), $sformatf(">>>>>>>>>>>>ENV RUN_PHASE starts<<<<<<<<<"), UVM_LOW)
 
-
+    `uvm_info(get_name(), "ENV run_phase done", UVM_LOW)
   endtask : run_phase
 
 endclass

@@ -1,0 +1,52 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-INPUT
+"@source /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl"
++incdir+/home/student25/ifx_summer_school_2026
++incdir+/home/student25/ifx_summer_school_2026/source
++incdir+/home/student25/ifx_summer_school_2026/source/sv/rtl
++incdir+/home/student25/ifx_summer_school_2026/source/sv/rtl/tb
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/tb
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/registers
++incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests
+-uvmhome
+/opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d
+-sv_lib
+/opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmpli.so
++UVM_TESTNAME=ifx_dig_hello_world
+-SVSEED
+1234
+-gui
+-gui
+-COVOVERWRITE
+-ERRORMAX
+2
+-MESSAGES
+-SV_LIB
+/opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmdpi.so
++EMGRLOG
+xrun.log
+-XLSTIME
+1784021070
+-XLKEEP
+-XLMODE
+./xcelium.d/run.lnx8664.24.09.d
+-RUNMODE
+-CDSLIB
+./xcelium.d/run.lnx8664.24.09.d/cds.lib
+-HDLVAR
+./xcelium.d/run.lnx8664.24.09.d/hdl.var
+-XLNAME
+xrun
+-XLVERSION
+"TOOL:	xrun(64)	24.09-s005"
+-XLNAME
+./xcelium.d/run.lnx8664.24.09.d/sonic3_1400198

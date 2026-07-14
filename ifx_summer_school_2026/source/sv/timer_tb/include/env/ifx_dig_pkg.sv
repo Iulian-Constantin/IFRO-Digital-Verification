@@ -14,6 +14,8 @@ package ifx_dig_pkg;
   import ifx_dig_data_bus_uvc_pkg::*;
   import ifx_dig_regblock_pkg::*;
 
+  import ifx_dig_data_bus_uvc_pkg::*;
+
   `include "ifx_dig_types.svh"
   `include "ifx_dig_config.svh"
 

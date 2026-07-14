@@ -43,6 +43,7 @@ class ifx_dig_testbase extends uvm_test;
   endfunction : new
 
   task reset_phase(uvm_phase phase);
+    
   endtask : reset_phase
 
   // TODO DAY3: Implement drive reset task which can drive reset for a given length in cycles or time depending on the input arguments
@@ -95,12 +96,13 @@ class ifx_dig_testbase extends uvm_test;
     data_bus_read_seq   = ifx_dig_data_bus_uvc_read_sequence::type_id::create("data_bus_read_seq", this);
     data_bus_write_seq  = ifx_dig_data_bus_uvc_write_sequence::type_id::create("data_bus_write_seq", this);
 
+    `uvm_info(get_name(), "build_phase done", UVM_LOW)
   endfunction : build_phase
 
   virtual function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
     // TODO DAY2: Add infomessage for this phase
-
+    `uvm_info(get_name(), "connect_phase done", UVM_LOW)
     // add necessary connections
   endfunction : connect_phase
 
@@ -112,19 +114,29 @@ class ifx_dig_testbase extends uvm_test;
     report_server = get_report_server();
     report_server.set_max_quit_count(1000);
 
+    `uvm_info(get_name(), "end_of_elaboration_phase done", UVM_LOW)
+
   endfunction : end_of_elaboration_phase
 
   virtual function void start_of_simulation_phase(uvm_phase phase);
     super.start_of_simulation_phase(phase);
 
+    `uvm_info(get_name(), "start_of_simulation done", UVM_LOW)
+
   endfunction : start_of_simulation_phase
 
   virtual task run_phase(uvm_phase phase);
     super.run_phase(phase);
+    
+    `uvm_info(get_name(), "run_phase done", UVM_LOW)
+
   endtask : run_phase
 
   virtual task main_phase(uvm_phase phase);
     super.main_phase(phase);
+
+    `uvm_info(get_name(), "main_phase done", UVM_LOW)
+
   endtask : main_phase
 
   //=========================================================================
@@ -171,5 +183,4 @@ class ifx_dig_testbase extends uvm_test;
   endtask : read_reg
 
 endclass: ifx_dig_testbase
-
 

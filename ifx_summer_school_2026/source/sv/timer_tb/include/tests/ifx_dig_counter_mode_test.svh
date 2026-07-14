@@ -27,7 +27,7 @@
    function void build_phase(uvm_phase phase);
      super.build_phase(phase);
      // TODO DAY2: Add infomessage for this phase
-
+     `uvm_info(get_name(), "build_phase done", UVM_LOW)
    endfunction : build_phase
 
    task run_phase(uvm_phase phase);

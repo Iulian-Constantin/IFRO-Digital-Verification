@@ -1,0 +1,269 @@
+xrun(64): 24.09-s005: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s005: Started on Jul 14, 2026 at 12:24:30 EEST
+xrun
+	+UVM_TESTNAME=ifx_dig_hello_world
+	-svseed 1234
+	-gui
+	-f run.args
+		-64bit
+		+incdir+/home/student25/ifx_summer_school_2026
+		+incdir+/home/student25/ifx_summer_school_2026/source
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/rtl
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/rtl/tb
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/tb
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/registers
+		+incdir+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests
+		-sv
+		-gui
+		/home/student25/ifx_summer_school_2026/source/sv/rtl/*.sv
+		/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_defines.svh
+		/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if/*.sv
+		/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/registers/*.sv
+		/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/*.sv
+		/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/*.sv
+		/home/student25/ifx_summer_school_2026/source/sv/timer_tb/tb/*.sv
+		-access rwc
+		-linedebug
+		-clean
+		-uvm
+		-uvmlinedebug
+		-coverage all
+		-covoverwrite
+		-timescale 1ns/1ps
+		-errormax 2
+		-ALLOWREDEFINITION
+		-top ifx_dig_top
+xrun: *W,BADPRF: The -linedebug option may have an adverse performance impact.
+xrun: *N,CLEAN: Removing existing directory ./xcelium.d.
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Core.sv
+	module worklib.Counter_Core:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/Counter_Timer.sv
+	module worklib.Counter_Timer:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/MUX16.sv
+	module worklib.MUX16:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/PWM.sv
+	module worklib.PWM:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/Synchroniser.sv
+	module worklib.Synchroniser:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/TOP.sv
+	module worklib.TOP:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/rtl/register_block.sv
+	module worklib.register_block:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_defines.svh
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if/ifx_dig_data_bus_uvc_interface.sv
+	interface worklib.ifx_dig_data_bus_uvc_interface:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if/ifx_dig_data_bus_uvc_pkg.sv
+	package worklib.ifx_dig_data_bus_uvc_pkg:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/registers/ifx_dig_regblock_pkg.sv
+	package worklib.ifx_dig_regblock_pkg:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_pkg.sv
+	package worklib.ifx_dig_pkg:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_test_pkg.sv
+	package worklib.ifx_dig_test_pkg:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/tb/ifx_dig_interface.sv
+	interface worklib.ifx_dig_interface:sv
+		errors: 0, warnings: 0
+file: /home/student25/ifx_summer_school_2026/source/sv/timer_tb/tb/ifx_dig_top.sv
+	module worklib.ifx_dig_top:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026 given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/rtl given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/rtl/tb given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/timer_tb given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/timer_tb/tb given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 9
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		ifx_dig_data_bus_uvc_pkg
+		ifx_dig_regblock_pkg
+		ifx_dig_pkg
+		ifx_dig_test_pkg
+		ifx_dig_top
+
+	Extracting FSMs for coverage:
+		worklib.register_block
+		worklib.MUX16
+		worklib.Synchroniser
+		worklib.PWM
+		worklib.Counter_Timer
+		worklib.Counter_Core
+		worklib.TOP
+		worklib.ifx_dig_top
+	Total FSMs extracted = 0
+        `uvm_error("dchk_03_pwm_on_0_duty_cycle", $sformatf("Expecting 0 on output when 0% duty cycle is configured but get %b", dig_vif.output_o))
+                                                                                                                                                  |
+xmelab: *W,IGNFMT (/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_checkers.svh,24|146): Illegal width specifier in format ignored (% ).
+        `uvm_error("dchk_04_pwm_on_1_duty_cycle", $sformatf("Expecting 1 on output when 100% duty cycle is configured but get %b", dig_vif.output_o))
+                                                                                                                                                    |
+xmelab: *W,IGNFMT (/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_checkers.svh,33|148): Illegal width specifier in format ignored (% ).
+	Building instance overlay tables: .................... Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
+	Generating native compiled code:
+		worklib.Counter_Timer:sv <0x02929324>
+			streams:  20, words: 14968
+		worklib.PWM:sv <0x4fdb3460>
+			streams:  16, words: 11357
+		worklib.Counter_Core:sv <0x6ce2facb>
+			streams:  14, words: 13591
+		worklib.Synchroniser:sv <0x5b9898ef>
+			streams:   4, words:  1648
+		worklib.MUX16:sv <0x56f75eda>
+			streams:   1, words:  8272
+		worklib.register_block:sv <0x3afc1dd9>
+			streams:  18, words: 15568
+		worklib.TOP:sv <0x302c5531>
+			streams:  29, words: 13346
+		worklib.ifx_dig_top:sv <0x4bb59454>
+			streams: 1305, words: 2429514
+		worklib.ifx_dig_regblock_pkg:sv <0x249115c0>
+			streams: 277, words: 425351
+		worklib.cdns_uvm_pkg:sv <0x78be5f9f>
+			streams: 183, words: 407816
+		worklib.cdns_uvmapi:svp <0x06b9f3e6>
+			streams:  27, words: 46845
+		worklib.cdns_assert2uvm_pkg:sv <0x7e157e54>
+			streams:   3, words:  3342
+		worklib.uvm_pkg:sv <0x2f545ad0>
+			streams: 5407, words: 13551773
+		worklib.ifx_dig_interface:sv <0x559c4bec>
+			streams:   1, words:  3509
+	Building instance specific data structures.
+xmelab: *W,CGPIDF: Covergroup "per_instance" option , by default, is set as 0.
+xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                        Instances  Unique
+		Modules:                        8       8
+		Interfaces:                     2       2
+		Verilog packages:               8       8
+		Registers:                 15,798  10,771
+		Scalar wires:                  35       -
+		Expanded wires:                16       1
+		Vectored wires:                36       -
+		Named events:                   4      18
+		Always blocks:                 16      16
+		Initial blocks:               349     176
+		Parallel blocks:               35      36
+		Cont. assignments:             10      10
+		Pseudo assignments:            34       -
+		Assertions:                     6       6
+		Covergroup Instances:           0       1
+		SV Class declarations:        218     332
+		SV Class specializations:     444     444
+		Simulation timescale:         1ps
+	Writing initial simulation snapshot: worklib.ifx_dig_top:sv
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+SVSEED set from command line: 1234
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /opt/cadence/installs/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> source /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create -shm ifx_dig_top.wr_en_i_w ifx_dig_top.wdata_i_w ifx_dig_top.rstn_i_w ifx_dig_top.rdata_o_w ifx_dig_top.output_o_w ifx_dig_top.inputs_i_w ifx_dig_top.clk_i_w ifx_dig_top.clk ifx_dig_top.acc_en_i_w ifx_dig_top.addr_i_w
+Created probe 1
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (24.09-s005)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+running test
+UVM_INFO @ 0.000 ns: reporter [RNTST] Running test ifx_dig_hello_world...
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(99) @ 0.000 ns: uvm_test_top [uvm_test_top] build_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(28) @ 0.000 ns: uvm_test_top.dig_env [ifx_dig_env] >>>>>>>>>>>>ENV BUILD_PHASE starts<<<<<<<<<
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(37) @ 0.000 ns: uvm_test_top.dig_env [dig_env] ENV build_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(68) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] build_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(76) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] connect_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(50) @ 0.000 ns: uvm_test_top.dig_env [dig_env] ENV connect_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(105) @ 0.000 ns: uvm_test_top [uvm_test_top] connect_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(83) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] end_of_elaboration_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(117) @ 0.000 ns: uvm_test_top [uvm_test_top] end_of_elaboration_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(124) @ 0.000 ns: uvm_test_top [uvm_test_top] start_of_simulation done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(131) @ 0.000 ns: uvm_test_top [uvm_test_top] run_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_hello_world.svh(17) @ 0.000 ns: uvm_test_top [TEST] Start of test
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(66) @ 0.000 ns: uvm_test_top.dig_env [ifx_dig_env] >>>>>>>>>>>>ENV RUN_PHASE starts<<<<<<<<<
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(68) @ 0.000 ns: uvm_test_top.dig_env [dig_env] ENV run_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_monitor.svh(30) @ 0.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.monitor [ifx_dig_data_bus_uvc_monitor] Starting the run() phase
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(60) @ 0.000 ns: uvm_test_top.dig_env [dig_env] ENV reset_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(138) @ 0.000 ns: uvm_test_top [uvm_test_top] main_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_hello_world.svh(27) @ 500086.000 ns: uvm_test_top [TEST] Hello UVM World
+UVM_INFO /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 1000086.000 ns: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+Quit count :     0 of  1000
+** Report counts by severity
+UVM_INFO :   20
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST]     2
+[TEST_DONE]     1
+[dig_env]     4
+[ifx_dig_data_bus_uvc_monitor]     1
+[ifx_dig_env]     2
+[scoreboard]     3
+[uvm_test_top]     6
+Simulation complete via $finish(1) at time 1000086 NS + 44
+/opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> 

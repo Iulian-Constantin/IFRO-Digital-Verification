@@ -65,16 +65,22 @@ function void ifx_dig_scoreboard::build_phase(uvm_phase phase);
 
   // TODO DAY5: Get a handler to the virtual interface using the uvm_config_db mechanism
 
+  `uvm_info(get_name(), "build_phase done", UVM_LOW)
+
 endfunction : build_phase
 
 function void ifx_dig_scoreboard::connect_phase(uvm_phase phase);
   super.connect_phase(phase);
   // TODO DAY2: Add infomessage for this phase
 
+  `uvm_info(get_name(), "connect_phase done", UVM_LOW)
+
 endfunction : connect_phase
 
 function void ifx_dig_scoreboard:: end_of_elaboration_phase(uvm_phase phase);
   super.end_of_elaboration_phase(phase);
+
+  `uvm_info(get_name(), "end_of_elaboration_phase done", UVM_LOW)
 
 endfunction : end_of_elaboration_phase
 
@@ -83,4 +89,3 @@ task ifx_dig_scoreboard::run_phase(uvm_phase phase);
   // TODO DAY5: Add code allowing the golden model, checkers and coverage to run in parallel
 
 endtask : run_phase
-
