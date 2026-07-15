@@ -13,11 +13,13 @@ package ifx_dig_test_pkg;
 
 
   import ifx_dig_data_bus_uvc_pkg::*;
+  import ifx_dig_regblock_pkg::*;
   import ifx_dig_pkg::*;
 
   // TODO DAY1: Add include for simple hello world test 
 
   `include "ifx_dig_counter_mode_test.svh"
   `include "ifx_dig_hello_world.svh"
+  `include "ifx_dig_sfr_test.svh"
 	
 endpackage

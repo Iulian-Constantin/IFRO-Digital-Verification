@@ -1,0 +1,96 @@
+
+#
+# Preferences
+#
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set plugin-enable-groupscope 0
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Design Browser windows
+#
+if {[catch {window new WatchList -name "Design Browser 1" -geometry 730x500+261+33}] != ""} {
+    window geometry "Design Browser 1" 730x500+261+33
+}
+window target "Design Browser 1" on
+browser using {Design Browser 1}
+browser set -scope  simulator::ifx_dig_top 
+browser set \
+    -signalsort name
+browser yview see  simulator::ifx_dig_top 
+browser timecontrol set -lock 0
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1532x600+-6+61}] != ""} {
+    window geometry "Waveform 1" 1532x600+-6+61
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar visibility partial
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 175 \
+    -units ps \
+    -valuewidth 75
+waveform baseline set -time 0
+
+set id [waveform add -signals  {
+	{simulator::ifx_dig_top.wdata_i_w[15:0]}
+	} ]
+set id [waveform add -signals  {
+	simulator::ifx_dig_top.wr_en_i_w
+	} ]
+set id [waveform add -signals  {
+	simulator::ifx_dig_top.rstn_i_w
+	} ]
+set id [waveform add -signals  {
+	simulator::ifx_dig_top.output_o_w
+	} ]
+set id [waveform add -signals  {
+	{simulator::ifx_dig_top.rdata_o_w[15:0]}
+	} ]
+set id [waveform add -signals  {
+	{simulator::ifx_dig_top.inputs_i_w[15:0]}
+	} ]
+set id [waveform add -signals  {
+	simulator::ifx_dig_top.clk_i_w
+	} ]
+set id [waveform add -signals  {
+	simulator::ifx_dig_top.clk
+	} ]
+set id [waveform add -signals  {
+	{simulator::ifx_dig_top.addr_i_w[2:0]}
+	} ]
+set id [waveform add -signals  {
+	simulator::ifx_dig_top.acc_en_i_w
+	} ]
+
+waveform xview limits 4001600705ps 4003121809ps
+
+#
+# Waveform Window Links
+#
+
+#
+# Console windows
+#
+console set -windowname Console
+window geometry Console 730x250+663+498
+
+#
+# Layout selection
+#

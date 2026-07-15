@@ -120,12 +120,32 @@ endclass
 class ifx_dig_data_bus_uvc_write_read_sequence extends uvm_sequence #(ifx_dig_data_bus_uvc_seq_item);
   `uvm_object_utils(ifx_dig_data_bus_uvc_write_read_sequence)
 
+  ifx_dig_data_bus_uvc_write_sequence write_seq;
+  ifx_dig_data_bus_uvc_read_sequence  read_seq;
+
+  bit[`AWIDTH-1:0] address;
+  bit[`DWIDTH-1:0] data;
+
   function new(string name = "ifx_dig_data_bus_uvc_write_read_sequence");
     super.new(name);
   endfunction
 
 
   virtual task body();
+
+    write_seq         = ifx_dig_data_bus_uvc_write_sequence::type_id::create("write_seq");
+    write_seq.address = address;
+    write_seq.data    = data;
+
+    `uvm_info(get_name(), "Executing write-read sequence", UVM_MEDIUM)
+    write_seq.start(m_sequencer);
+
+    read_seq         = ifx_dig_data_bus_uvc_read_sequence::type_id::create("read_seq");
+    read_seq.address = address;
+
+    `uvm_info(get_name(),"Executing write-read", UVM_MEDIUM)
+    read_seq.start(m_sequencer);
+
   endtask : body
 
 endclass

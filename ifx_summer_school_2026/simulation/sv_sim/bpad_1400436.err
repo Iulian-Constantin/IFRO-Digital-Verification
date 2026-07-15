@@ -1,0 +1,81 @@
+Operating system: Linux
+                  0.0.0 Linux 5.14.0-427.28.1.el9_4.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Aug 2 03:44:10 EDT 2024 x86_64
+CPU: amd64
+     family 6 model 45 stepping 7
+     32 CPUs
+
+GPU: UNKNOWN
+
+Crash reason:  DUMP_REQUESTED
+Crash address: 0x7f40fe43e406
+Process uptime: not available
+
+Thread 0 (crashed)
+ 0  libcbreakpad.so + 0x36406
+    rax = 0x00007f40fe414226   rdx = 0x0000000000000000
+    rcx = 0x00007f40fe43ccb2   rbx = 0x00007ffe7ebf61b0
+    rsi = 0x0000000000000001   rdi = 0x00007ffe7ebf5b38
+    rbp = 0x00007ffe7ebf60f0   rsp = 0x00007ffe7ebf5aa0
+     r8 = 0x0000000000000000    r9 = 0x0000000000000000
+    r10 = 0x0000000000000007   r11 = 0x00007f40fe413ac8
+    r12 = 0x00007ffe7ebf6830   r13 = 0x000000001b2e9080
+    r14 = 0x00007ffe7ebf6130   r15 = 0x0000000002c61a40
+    rip = 0x00007f40fe43e406
+    Found by: given as instruction pointer in context
+ 1  libcbreakpad.so + 0x34672
+    rbp = 0x00007ffe7ebf6240   rsp = 0x00007ffe7ebf6100
+    rip = 0x00007f40fe43c672
+    Found by: previous frame's frame pointer
+ 2  simvision.exe!svSigHandler + 0xcf
+    rbp = 0x00007ffe7ebf6270   rsp = 0x00007ffe7ebf6250
+    rip = 0x000000000059bbe1
+    Found by: previous frame's frame pointer
+ 3  libc.so.6 + 0x3ebf0
+    rbp = 0x000000000d034480   rsp = 0x00007ffe7ebf6280
+    rip = 0x00007f40fea3ebf0
+    Found by: call frame info
+ 4  simvision.exe!Tcl_FindHashEntry + 0x78
+    rsp = 0x00007ffe7ebf63a0   rip = 0x0000000000f51d48
+    Found by: stack scanning
+
+Loaded modules:
+0x00400000 - 0x013d5fff  simvision.exe  ???  (main)
+0x7f40f03fd000 - 0x7f40f03fdfff  get_open_dbs.so  ???
+0x7f40f05fe000 - 0x7f40f05fefff  libpdinit.so  ???
+0x7f40f0800000 - 0x7f40fdd2ffff  locale-archive  ???
+0x7f40fdd37000 - 0x7f40fdd46fff  waves.dsn (deleted)  ???
+0x7f40fdd47000 - 0x7f40fdd48fff  eswtrace.so  ???
+0x7f40fdd4c000 - 0x7f40fdd4dfff  sv_databrowser.so  ???
+0x7f40fdd51000 - 0x7f40fdd58fff  txepi.so  ???
+0x7f40fdd5d000 - 0x7f40fdd61fff  libXfixes.so.3.1.0  ???
+0x7f40fdd66000 - 0x7f40fdd6efff  libXrender.so.1.3.0  ???
+0x7f40fdd73000 - 0x7f40fdd7bfff  libXcursor.so.1.0.2  ???
+0x7f40fe403000 - 0x7f40fe404fff  waveform_frequency_plot_plugin.so  ???
+0x7f40fe408000 - 0x7f40fe45bfff  libcbreakpad.so  ???  (WARNING: No symbols, libcbreakpad.so, 1A0F7F62185D2C02CF86A6E6B7CC82920)
+0x7f40fe4fa000 - 0x7f40fe589fff  libxmjudy.so.1.0.3  ???
+0x7f40fe597000 - 0x7f40fe599fff  libXau.so.6.0.0  ???
+0x7f40fe59f000 - 0x7f40fe5befff  libxcb.so.1.1.0  ???
+0x7f40fe5ca000 - 0x7f40fe7c5fff  libcrypto.so.1.0.2k  ???
+0x7f40fe8b8000 - 0x7f40fe963fff  libX11.so.6.4.0  ???
+0x7f40fea00000 - 0x7f40feb9cfff  libc.so.6  ???  (WARNING: No symbols, libc.so.6, 9A5AFAB5E1FCAC745751CAD3FCBFACBC0)
+0x7f40fec09000 - 0x7f40fec5ffff  libssl.so.1.0.2k  ???
+0x7f40fec89000 - 0x7f40fec9cfff  libgcc_s.so.1  ???
+0x7f40feca5000 - 0x7f40fecb3fff  libXext.so.6.4.0  ???
+0x7f40fecba000 - 0x7f40fed36fff  libm.so.6  ???
+0x7f40fed95000 - 0x7f40fed96fff  libdl.so.2  ???
+0x7f40fed9a000 - 0x7f40fef18fff  libstdc++.so.6.0.28  ???
+0x7f40fefc7000 - 0x7f40fefe4fff  lib_cda.so.1.0.0  ???
+0x7f40feff1000 - 0x7f40ff009fff  libcdsCommon_sh.so  ???
+0x7f40ff016000 - 0x7f40ff017fff  libpthread.so.0  ???
+0x7f40ff01b000 - 0x7f40ff01cfff  librt.so.1  ???
+0x7f40ff021000 - 0x7f40ff022fff  heapanalyzer.so  ???
+0x7f40ff026000 - 0x7f40ff027fff  invoke_ida.so  ???
+0x7f40ff02d000 - 0x7f40ff055fff  ld-linux-x86-64.so.2  ???
+0x7ffe7ebfe000 - 0x7ffe7ebfffff  linux-gate.so  ???
+
+******BACKTRACE*****
+use_backtrace() (libcbreakpad.so) [0x7f40fe43c1a3]
+cbpad_generate_dump_on_demand (libcbreakpad.so) [0x7f40fe43c630]
+svSigHandler (simvision.exe) [0x59bbe1]
+__restore_rt (libc.so.6) [0x7f40fea3ebf0]
+******BACKTRACE END*****

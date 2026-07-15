@@ -48,11 +48,26 @@ class ifx_dig_testbase extends uvm_test;
 
   // TODO DAY3: Implement drive reset task which can drive reset for a given length in cycles or time depending on the input arguments
   task drive_reset(int length, reset_length_t reset_type);
+    dig_cfg.dig_vif.rstn_i <= 1'b0;
+
+    case (reset_type)
+      TIME_LENGTH: `WAIT_NS(length) 
+      CYCLES:      repeat (length) @(posedge dig_cfg.dig_vif.clk_i); 
+    endcase
+
+    dig_cfg.dig_vif.rstn_i <= 1'b1;
   endtask : drive_reset
 
   // TODO DAY3: Implement logic for driving pulses to the counting inputs of the DUT
   task drive_input_pulses(int input_idx, int num_pulses, int half_period_ns);
+   
+    dig_cfg.dig_vif.inputs_i[input_idx] <= 1'b0;
+
     repeat(num_pulses) begin
+      dig_cfg.dig_vif.inputs_i[input_idx] <= 1'b1;
+      `WAIT_NS(half_period_ns)
+      dig_cfg.dig_vif.inputs_i[input_idx] <= 1'b0;
+      `WAIT_NS(half_period_ns)
     end
   endtask : drive_input_pulses
 
@@ -170,7 +185,7 @@ class ifx_dig_testbase extends uvm_test;
 
 
   // TODO DAY4: Implement a task for reading a register using the data bus read sequence
-  task read_reg(string reg_name);
+task read_reg(string reg_name);
     ifx_dig_data_bus_uvc_read_sequence read_seq;
     ifx_dig_reg reg_obj = dig_env.scoreboard.regblock.get_reg_by_name(reg_name);
 

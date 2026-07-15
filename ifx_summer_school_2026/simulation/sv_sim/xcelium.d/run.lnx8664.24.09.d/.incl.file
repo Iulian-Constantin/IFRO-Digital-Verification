@@ -439,3 +439,16 @@
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if/ifx_dig_hello_world.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_hello_world.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/registers/ifx_dig_hello_world.svh
+./ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/rtl/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/rtl/tb/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/tb/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_pkg_and_if/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/registers/ifx_dig_sfr_test.svh
