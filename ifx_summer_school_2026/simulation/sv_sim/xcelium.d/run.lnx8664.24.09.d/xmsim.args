@@ -21,7 +21,7 @@
 /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d
 -sv_lib
 /opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmpli.so
-+UVM_TESTNAME=ifx_dig_sfr_test
++UVM_TESTNAME=ifx_dig_counter_mode_test
 -SVSEED
 1234
 -gui
@@ -35,7 +35,7 @@
 +EMGRLOG
 xrun.log
 -XLSTIME
-1784108132
+1784195355
 -XLKEEP
 -XLMODE
 ./xcelium.d/run.lnx8664.24.09.d

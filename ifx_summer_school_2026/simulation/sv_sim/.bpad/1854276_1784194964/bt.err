@@ -1,0 +1,15 @@
+/opt/cadence/installs/XCELIUM2409/tools.lnx86/inca/bin/64bit/xrun
+Obtained 13 stack frames.
+/opt/cadence/installs/XCELIUM2409/tools.lnx86/inca/bin/64bit/../../../lib/64bit/libcbreakpad.so(_Z13use_backtracev+0x9d) [0x7fe6f486c1a3]
+/opt/cadence/installs/XCELIUM2409/tools.lnx86/inca/bin/64bit/../../../lib/64bit/libcbreakpad.so(cbpad_generate_dump_on_demand+0x66) [0x7fe6f486c630]
+xrun() [0x9a40b8]
+xrun() [0x9a578d]
+xrun() [0x538d3d]
+xrun() [0x565572]
+xrun() [0x4c571c]
+xrun() [0x4d9f96]
+xrun(ncmain+0x368) [0x56a468]
+xrun(main+0x9) [0x4a9f59]
+/lib64/libc.so.6(+0x295d0) [0x7fe6f46295d0]
+/lib64/libc.so.6(__libc_start_main+0x80) [0x7fe6f4629680]
+xrun() [0x4a9f89]

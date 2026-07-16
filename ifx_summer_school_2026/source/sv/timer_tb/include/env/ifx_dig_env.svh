@@ -14,7 +14,7 @@ class ifx_dig_env extends uvm_env;
 
   ifx_dig_data_bus_uvc_agent data_bus_uvc_agt;
 
-  // TODO DAY4: Declare an object called pin_sequencer for the pin_toggle sequencer and create the instance in the appropriate phase
+  ifx_dig_pin_sequencer pin_sequnecer;
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -33,6 +33,8 @@ class ifx_dig_env extends uvm_env;
     `uvm_fatal("DIG_ENV/NOCFG", "No config specified for Environment")
 
     data_bus_uvc_agt              = ifx_dig_data_bus_uvc_agent::type_id::create("data_bus_uvc_agt", this);
+
+    pin_sequnecer                 = ifx_dig_pin_sequencer::type_id::create("pin_sequnecer", this);
 
     `uvm_info(get_name(), "ENV build_phase done", UVM_LOW)
   endfunction : build_phase

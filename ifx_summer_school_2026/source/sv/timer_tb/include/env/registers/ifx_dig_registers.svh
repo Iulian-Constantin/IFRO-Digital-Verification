@@ -95,6 +95,22 @@ class ifx_dig_reg extends uvm_object;
     `uvm_fatal(get_type_name(), $sformatf("Invalid field name %s for register %p", field_name, this.get_name()))
   endfunction
 
+  function bit is_writable();
+    foreach(fields_list[idx]) begin
+      if(fields_list[idx].get_access_type() inside {W, RW})
+        return 1;
+    end
+    return 0;
+  endfunction
+
+  function bit is_readable();
+    foreach(fields_list[idx]) begin
+      if(fields_list[idx].get_access_type() inside {R, RW})
+        return 1;
+    end
+    return 0;
+  endfunction
+
 endclass
 
 

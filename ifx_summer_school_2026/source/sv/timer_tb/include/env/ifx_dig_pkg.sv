@@ -22,8 +22,7 @@ package ifx_dig_pkg;
   `include "ifx_dig_pin_toggle.svh"
   `include "ifx_dig_sequences.svh"
 
-  // TODO DAY4: Modify the typedef below to match the correct kind of sequence item that needs to be driven
-  typedef uvm_sequencer#(uvm_sequence_item) ifx_dig_pin_sequencer;
+  typedef uvm_sequencer#(ifx_dig_pin_toggle) ifx_dig_pin_sequencer;
 
   `include "ifx_dig_scoreboard.svh"
   `include "ifx_dig_env.svh"

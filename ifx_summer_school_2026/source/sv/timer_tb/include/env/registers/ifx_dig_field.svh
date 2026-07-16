@@ -35,6 +35,10 @@ class ifx_dig_field extends uvm_object;
     return bit_size;
   endfunction
 
+  function field_access_type_t get_access_type();
+    return acc_type;
+  endfunction
+
   function void reset();
     value = rst_value;
   endfunction

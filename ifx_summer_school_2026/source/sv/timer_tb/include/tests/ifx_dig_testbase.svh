@@ -46,13 +46,17 @@ class ifx_dig_testbase extends uvm_test;
     
   endtask : reset_phase
 
-  // TODO DAY3: Implement drive reset task which can drive reset for a given length in cycles or time depending on the input arguments
   task drive_reset(int length, reset_length_t reset_type);
+    int reset_cycles;
+
     dig_cfg.dig_vif.rstn_i <= 1'b0;
 
     case (reset_type)
-      TIME_LENGTH: `WAIT_NS(length) 
-      CYCLES:      repeat (length) @(posedge dig_cfg.dig_vif.clk_i); 
+      TIME_LENGTH: `WAIT_NS(length)
+      CYCLES: begin
+        reset_cycles = (length < 3) ? 3 : length;
+        repeat (reset_cycles) @(posedge dig_cfg.dig_vif.clk_i);
+      end
     endcase
 
     dig_cfg.dig_vif.rstn_i <= 1'b1;
@@ -194,8 +198,7 @@ task read_reg(string reg_name);
 
     `uvm_info("read_reg", $sformatf("Read register %s", reg_name), UVM_NONE)
     read_seq.start(dig_env.data_bus_uvc_agt.sequencer);
-
-  endtask : read_reg
+endtask : read_reg
 
 endclass: ifx_dig_testbase
 

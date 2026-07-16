@@ -1,0 +1,7 @@
+/opt/cadence/installs/XCELIUM2409/tools.lnx86/simvision/bin/64bit/simvision.exe
+Obtained 5 stack frames.
+/opt/cadence/installs/XCELIUM2409/tools.lnx86/simvision/bin/64bit/../../../lib/64bit/libcbreakpad.so(_Z13use_backtracev+0x9d) [0x7f1d7ea481a3]
+/opt/cadence/installs/XCELIUM2409/tools.lnx86/simvision/bin/64bit/../../../lib/64bit/libcbreakpad.so(cbpad_generate_dump_on_demand+0x66) [0x7f1d7ea48630]
+/opt/cadence/installs/XCELIUM2409/tools.lnx86/simvision/bin/64bit/simvision.exe(svSigHandler+0xcf) [0x59bbe1]
+/lib64/libc.so.6(+0x3ebf0) [0x7f1d7f03ebf0]
+[0x19f85480]
