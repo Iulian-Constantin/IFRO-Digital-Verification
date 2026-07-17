@@ -1,5 +1,5 @@
 xrun(64): 24.09-s005: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	24.09-s005: Started on Jul 16, 2026 at 12:49:15 EEST
+TOOL:	xrun(64)	24.09-s005: Started on Jul 17, 2026 at 11:27:46 EEST
 xrun
 	+UVM_TESTNAME=ifx_dig_counter_mode_test
 	-svseed 1234
@@ -143,10 +143,14 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:  18, words: 15568
 		worklib.TOP:sv <0x302c5531>
 			streams:  29, words: 13346
-		worklib.ifx_dig_top:sv <0x1f54e79b>
-			streams: 1445, words: 2742491
-		worklib.ifx_dig_regblock_pkg:sv <0x10dc1a04>
-			streams: 280, words: 428187
+		worklib.ifx_dig_top:sv <0x3b198734>
+			streams:   5, words:  9402
+		worklib.ifx_dig_test_pkg:sv <0x0444049b>
+			streams:  78, words: 168351
+		worklib.ifx_dig_pkg:sv <0x07c3d34c>
+			streams: 1365, words: 2589529
+		worklib.ifx_dig_regblock_pkg:sv <0x46171d3b>
+			streams: 283, words: 434408
 		worklib.cdns_uvm_pkg:sv <0x78be5f9f>
 			streams: 183, words: 407816
 		worklib.cdns_uvmapi:svp <0x06b9f3e6>
@@ -166,14 +170,14 @@ xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_inst
 		Modules:                        8       8
 		Interfaces:                     2       2
 		Verilog packages:               8       8
-		Registers:                 16,019  10,814
+		Registers:                 16,027  10,822
 		Scalar wires:                  35       -
 		Expanded wires:                16       1
 		Vectored wires:                36       -
 		Named events:                   4      18
 		Always blocks:                 16      16
 		Initial blocks:               354     177
-		Parallel blocks:               35      36
+		Parallel blocks:               36      37
 		Cont. assignments:             10      10
 		Pseudo assignments:            34       -
 		Assertions:                     6       6
@@ -221,11 +225,11 @@ UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_counter_mode_test.svh(30) @ 0.000 ns: uvm_test_top [uvm_test_top] build_phase done
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(28) @ 0.000 ns: uvm_test_top.dig_env [ifx_dig_env] >>>>>>>>>>>>ENV BUILD_PHASE starts<<<<<<<<<
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(39) @ 0.000 ns: uvm_test_top.dig_env [dig_env] ENV build_phase done
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(68) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] build_phase done
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(76) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] connect_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(69) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] build_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(77) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] connect_phase done
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_env.svh(52) @ 0.000 ns: uvm_test_top.dig_env [dig_env] ENV connect_phase done
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(124) @ 0.000 ns: uvm_test_top [uvm_test_top] connect_phase done
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(83) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] end_of_elaboration_phase done
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(84) @ 0.000 ns: uvm_test_top.dig_env.scoreboard [scoreboard] end_of_elaboration_phase done
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(136) @ 0.000 ns: uvm_test_top [uvm_test_top] end_of_elaboration_phase done
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(143) @ 0.000 ns: uvm_test_top [uvm_test_top] start_of_simulation done
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(150) @ 0.000 ns: uvm_test_top [uvm_test_top] run_phase done
@@ -243,77 +247,15 @@ UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(182) @ 1000010.000 ns: uvm_test_top [write_reg_fields] Write register CNT_TIMER_MODE0 fields '{"input_selection", "trigger_selection", "out_function", "capture_selection"} with values '{1, 0, 0, 0}
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(110) @ 1000010.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@write_seq [ifx_dig_data_bus_uvc_write_sequence] Executing write sequence with parameters access_type=WRITE address=2 data=1
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_monitor.svh(34) @ 1000020.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.monitor [ifx_dig_data_bus_uvc_monitor] Data access detected
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(35) @ 1000020.000 ns: uvm_test_top.dig_env.scoreboard [WRITE_DATA_BUS_UVC] Received packet from DATA_BUS_UVC monitor. 
+
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(114) @ 1000044.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@write_seq [ifx_dig_data_bus_uvc_write_sequence]  Item finished 
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(199) @ 1000044.000 ns: uvm_test_top [read_reg] Read register CNT_TIMER_MODE0
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(71) @ 1000044.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@read_seq [ifx_dig_data_bus_uvc_read_sequence] Executing read sequence with parameters access_type=READ address=2 data=0
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_monitor.svh(34) @ 1000092.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.monitor [ifx_dig_data_bus_uvc_monitor] Data access detected
+UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh(35) @ 1000092.000 ns: uvm_test_top.dig_env.scoreboard [WRITE_DATA_BUS_UVC] Received packet from DATA_BUS_UVC monitor. 
+
 UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(75) @ 1000092.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@read_seq [ifx_dig_data_bus_uvc_read_sequence]  Item finished 
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(173) @ 1000092.000 ns: uvm_test_top [DEBUG] Reg value before write = 0000000000000000
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(182) @ 1000092.000 ns: uvm_test_top [write_reg_fields] Write register CNT_TIMER_MODE1 fields '{"target_value"} with values '{5}
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(110) @ 1000092.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@write_seq [ifx_dig_data_bus_uvc_write_sequence] Executing write sequence with parameters access_type=WRITE address=3 data=5
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_monitor.svh(34) @ 1000140.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.monitor [ifx_dig_data_bus_uvc_monitor] Data access detected
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(114) @ 1000140.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@write_seq [ifx_dig_data_bus_uvc_write_sequence]  Item finished 
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(199) @ 1000140.000 ns: uvm_test_top [read_reg] Read register CNT_TIMER_MODE1
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(71) @ 1000140.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@read_seq [ifx_dig_data_bus_uvc_read_sequence] Executing read sequence with parameters access_type=READ address=3 data=0
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_monitor.svh(34) @ 1000188.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.monitor [ifx_dig_data_bus_uvc_monitor] Data access detected
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(75) @ 1000188.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@read_seq [ifx_dig_data_bus_uvc_read_sequence]  Item finished 
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_counter_mode_test.svh(50) @ 1000188.000 ns: uvm_test_top [COUNTER_MODE_TEST] Change to COUNTER MODE
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(173) @ 1000188.000 ns: uvm_test_top [DEBUG] Reg value before write = 0000000000000000
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(182) @ 1000188.000 ns: uvm_test_top [write_reg_fields] Write register CTRL0 fields '{"mode"} with values '{2}
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(110) @ 1000188.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@write_seq [ifx_dig_data_bus_uvc_write_sequence] Executing write sequence with parameters access_type=WRITE address=0 data=2
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_monitor.svh(34) @ 1000236.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.monitor [ifx_dig_data_bus_uvc_monitor] Data access detected
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(114) @ 1000236.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@write_seq [ifx_dig_data_bus_uvc_write_sequence]  Item finished 
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_testbase.svh(199) @ 1000236.000 ns: uvm_test_top [read_reg] Read register CTRL0
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(71) @ 1000236.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@read_seq [ifx_dig_data_bus_uvc_read_sequence] Executing read sequence with parameters access_type=READ address=0 data=0
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_monitor.svh(34) @ 1000284.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.monitor [ifx_dig_data_bus_uvc_monitor] Data access detected
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/addons/ifx_dig_data_bus_uvc/ifx_dig_data_bus_uvc_sequence_lib.svh(75) @ 1000284.000 ns: uvm_test_top.dig_env.data_bus_uvc_agt.sequencer@@read_seq [ifx_dig_data_bus_uvc_read_sequence]  Item finished 
-UVM_INFO /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_counter_mode_test.svh(62) @ 1000284.000 ns: uvm_test_top [COUNTER_MODE_TEST] Toggle selected input
-
---- UVM Report catcher Summary ---
-
-
-Number of demoted UVM_FATAL reports  :    0
-Number of demoted UVM_ERROR reports  :    0
-Number of demoted UVM_WARNING reports:    0
-Number of caught UVM_FATAL reports   :    0
-Number of caught UVM_ERROR reports   :    0
-Number of caught UVM_WARNING reports :    0
-
---- UVM Report Summary ---
-
-Quit count :     0 of  1000
-** Report counts by severity
-UVM_INFO :   49
-UVM_WARNING :    0
-UVM_ERROR :    0
-UVM_FATAL :    0
-** Report counts by id
-[COUNTER_MODE_TEST]     4
-[DEBUG]     3
-[RNTST]     1
-[dig_env]     4
-[ifx_dig_data_bus_uvc_monitor]     7
-[ifx_dig_data_bus_uvc_read_sequence]     6
-[ifx_dig_data_bus_uvc_write_sequence]     6
-[ifx_dig_env]     2
-[read_reg]     3
-[scoreboard]     3
-[uvm_test_top]     7
-[write_reg_fields]     3
-Simulation complete via $finish(1) at time 21001284 NS + 81
-/opt/cadence/installs/XCELIUM2409/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
-xcelium> ...Regained control from SimVision
--------------------------------------
-
-xcelium> xmsim: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
-
-coverage setup:
-  workdir  :  ./cov_work
-  dutinst  :  ifx_dig_top(ifx_dig_top)
-  scope    :  scope
-  testname :  test_sv1234
-
-coverage files:
-  model(design data) :  ./cov_work/scope/icc_608ad5e2_77fdf339.ucm (reused)
-  data               :  ./cov_work/scope/test_sv1234/icc_608ad5e2_77fdf339.ucd
-TOOL:	xrun(64)	24.09-s005: Exiting on Jul 16, 2026 at 12:50:40 EEST  (total: 00:01:25)
+xmsim: *E,ASRTST (/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_checkers.svh,13): (time 1000092 NS) Assertion worklib.ifx_dig_pkg::ifx_dig_scoreboard@2682_7.do_checkers.dchk_02_rdata_o_when_no_access has failed 
+1000092 NS + 2 (Assertion output stop: worklib.ifx_dig_pkg::ifx_dig_scoreboard@2682_7.do_checkers.dchk_02_rdata_o_when_no_access = failed)
+xcelium> 

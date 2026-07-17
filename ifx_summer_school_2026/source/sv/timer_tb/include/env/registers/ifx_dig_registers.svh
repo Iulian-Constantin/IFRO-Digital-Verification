@@ -54,6 +54,15 @@ class ifx_dig_reg extends uvm_object;
     `uvm_fatal(get_type_name(), $sformatf("Invalid field name %s for register %p", field_name, this.get_name()))
   endfunction
 
+  function int get_field_raw_value(string field_name);
+    foreach(fields_list[idx]) begin
+      if(fields_list[idx].get_name() == field_name) begin
+        return fields_list[idx].get_raw_value();
+      end
+    end
+    `uvm_fatal(get_type_name(), $sformatf("Invalid field name %s for register %p", field_name, this.get_name()))
+  endfunction
+
   function void predict_reg_value(int value);
     foreach(fields_list[idx]) begin
       int mask = (2**fields_list[idx].get_size() -1) << fields_list[idx].get_lsb_possition();

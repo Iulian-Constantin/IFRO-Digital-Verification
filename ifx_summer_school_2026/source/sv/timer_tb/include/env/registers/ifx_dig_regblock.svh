@@ -109,6 +109,11 @@ class ifx_dig_regblock extends uvm_object;
     return reg_obj.get_field_value(field_name);
   endfunction
 
+  function int get_field_raw_value(string reg_name, string field_name);
+    ifx_dig_reg reg_obj = get_reg_by_name(reg_name);
+    return reg_obj.get_field_raw_value(field_name);
+  endfunction
+
   function void predict_reg_value(string reg_name, int value);
     ifx_dig_reg reg_obj = get_reg_by_name(reg_name);
     reg_obj.predict_reg_value(value);

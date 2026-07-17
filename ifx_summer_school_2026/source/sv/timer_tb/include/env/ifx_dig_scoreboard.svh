@@ -64,7 +64,8 @@ function void ifx_dig_scoreboard::build_phase(uvm_phase phase);
   regblock.build();
 
   // TODO DAY5: Get a handler to the virtual interface using the uvm_config_db mechanism
-
+  if (!uvm_config_db#(virtual ifx_dig_interface)::get(this, "", "dig_if", dig_vif))
+    `uvm_fatal("SCOREBOARD/NOVIF", "No virtual interface specified for Scoreboard")
   `uvm_info(get_name(), "build_phase done", UVM_LOW)
 
 endfunction : build_phase
@@ -87,5 +88,9 @@ endfunction : end_of_elaboration_phase
 task ifx_dig_scoreboard::run_phase(uvm_phase phase);
 
   // TODO DAY5: Add code allowing the golden model, checkers and coverage to run in parallel
-
+  fork
+    golden_model();
+    do_checkers();
+    collect_coverage();
+  join
 endtask : run_phase

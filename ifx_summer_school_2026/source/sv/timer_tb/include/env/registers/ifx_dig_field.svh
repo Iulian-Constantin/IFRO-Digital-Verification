@@ -60,4 +60,9 @@ class ifx_dig_field extends uvm_object;
       return value;
   endfunction
 
+
+  function int get_raw_value();
+    return value;
+  endfunction
+
 endclass
