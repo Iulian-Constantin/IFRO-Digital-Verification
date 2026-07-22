@@ -7,7 +7,7 @@ class ifx_pin_toggle_sequence extends uvm_sequence#(ifx_dig_pin_toggle);
   rand int selected_pin;
   rand int num_of_toggles;
   rand int half_period_ns;
-  ifx_dig_config          dig_cfg;
+
   constraint selected_pin_c {
     selected_pin inside {[1 : 15]};
   }
@@ -25,19 +25,13 @@ class ifx_pin_toggle_sequence extends uvm_sequence#(ifx_dig_pin_toggle);
 
 
   virtual task body();
-    ifx_dig_pin_toggle item =  ifx_dig_pin_toggle::type_id::create("item");
-    // TODO DAY4: Implement the body of the sequence to drive the required number of toggles to the selected pin with the specified half period.
+    ifx_dig_pin_toggle item = ifx_dig_pin_toggle::type_id::create("item");
+
+    start_item(item);
     item.selected_pin   = selected_pin;
     item.num_of_toggles = num_of_toggles;
     item.half_period_ns = half_period_ns;
-    dig_cfg.dig_vif.inputs_i[item.selected_pin] <= 1'b0;
-
-    repeat(item.num_of_toggles) begin
-      dig_cfg.dig_vif.inputs_i[item.selected_pin] <= 1'b1;
-      `WAIT_NS(item.half_period_ns)
-      dig_cfg.dig_vif.inputs_i[item.selected_pin] <= 1'b0;
-      `WAIT_NS(item.half_period_ns)
-    end
+    finish_item(item);
   endtask
 
   

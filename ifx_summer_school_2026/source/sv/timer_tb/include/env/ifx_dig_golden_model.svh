@@ -68,7 +68,7 @@ task monitor_inputs();
   fork
     forever begin
       if(configured_input_select_b != 0)
-        ext_in_mux_b = dig_vif.inputs_i[configured_input_select_b-1];
+        ext_in_mux_b = dig_vif.inputs_i[configured_input_select_b];
       @(dig_vif.inputs_i);
     end
 
@@ -111,12 +111,10 @@ task update_reg_variables();
       2'b11:   configured_pwm_frequency = 400;
     endcase
 
-    // TODO DAY5: Decode duty cycle value from register value.
-    if(regblock.get_field_value("PWM_MODE", "duty_cycle")<=999)
-      configured_duty_cycle = real'(regblock.get_field_value("PWM_MODE", "duty_cycle")) / 999;
-    else  begin
-      configured_duty_cycle = 100;
-    end
+    // Brick 4 - Decode duty cycle value from register value.
+    // The DUT's internal PWM counter (PWM.sv) cycles through 1024 states (0..1023),
+    // so the true duty ratio is duty_cycle_limit/1024, not /1023 or /999.
+    configured_duty_cycle = real'(regblock.get_field_value("PWM_MODE", "duty_cycle")) / 1024.0;
     @(reg_write_e, regblock_reset_e);
   end
 endtask
@@ -143,11 +141,13 @@ task monitor_pwm_output();
             // do nothing here - dedicated checker
             // frequency and duty cycle cannot be measure
             measured_pwm_uncertainty_b = 1;
+            wait(0); // nothing to measure at 0% duty cycle; let the sibling fork branches decide when to re-evaluate
           end
           1.0: begin
             // do nothing here - dedicated checker
             // frequency and duty cycle cannot be measure
             measured_pwm_uncertainty_b = 1;
+            wait(0); // nothing to measure at 100% duty cycle; let the sibling fork branches decide when to re-evaluate
           end
           default: begin
             measured_pwm_uncertainty_b = 1;
@@ -277,7 +277,7 @@ endtask
 task predict_registers();
   fork
     forever @(expected_counter_value) begin
-        regblock.predict_field_value("ACT_CNT_VALUE", "counter", expected_counter_value);
+        regblock.predict_field_value("ACT_CNT_VALUE", "counter_value", expected_counter_value);
       end
   join
 endtask
@@ -330,7 +330,7 @@ task model_expected_output_o();
     // TODO Day 5: Align the expected output update with the DUT clock.
     @(posedge dig_vif.clk_i);
 
-    if(!regblock.get_field_value("CNT_TIMER_MODE0", "out_fct")) begin
+    if(!regblock.get_field_value("CNT_TIMER_MODE0", "out_function")) begin
       // TODO Day 5: Generate a one-cycle pulse on the expected output.
       expected_output_o = 1;
       @(posedge dig_vif.clk_i);

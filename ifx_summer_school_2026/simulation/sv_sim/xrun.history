@@ -1,2 +1,2 @@
-#e1(17Jul2026:11:27:47): source ./xcelium.d/env.d/env.history.17Jul2026_11_27_47
-s1(17Jul2026:11:27:47):  xrun +UVM_TESTNAME=ifx_dig_counter_mode_test -svseed 1234 -gui -f run.args 
+#e1(22Jul2026:12:23:25): source ./xcelium.d/env.d/env.history.22Jul2026_12_23_25
+s1(22Jul2026:12:23:25):  xrun +UVM_TESTNAME=ifx_dig_pwm_test -svseed 1234 -gui -f run.args 

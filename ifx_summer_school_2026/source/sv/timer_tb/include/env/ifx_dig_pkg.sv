@@ -24,6 +24,9 @@ package ifx_dig_pkg;
 
   typedef uvm_sequencer#(ifx_dig_pin_toggle) ifx_dig_pin_sequencer;
 
+  `include "ifx_dig_pin_toggle_driver.svh"
+  `include "ifx_dig_pin_toggle_agent.svh"
+
   `include "ifx_dig_scoreboard.svh"
   `include "ifx_dig_env.svh"
   `include "ifx_dig_testbase.svh"

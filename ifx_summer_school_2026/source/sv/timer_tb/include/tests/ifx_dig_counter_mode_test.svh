@@ -19,6 +19,13 @@
      select_input inside {[1: 15]};
    }
 
+   // trigger type 3 is the software/timer trigger (waits #1s unconditionally) -
+   // this test drives stimulus by toggling the selected input pin, so only the
+   // pin-based trigger types (0=posedge, 1=negedge, 2=either edge) are relevant here
+   constraint select_trigger_c {
+     select_trigger != 3;
+   }
+
    function new(string name = "ifx_dig_counter_mode_test", uvm_component parent);
      super.new(name, parent);
    endfunction
@@ -54,13 +61,13 @@
 
    task toggle_selected_input();
      pin_toggle_seq                = ifx_pin_toggle_sequence::type_id::create("pin_toggle_seq");
-     pin_toggle_seq.dig_cfg        = dig_cfg;
      pin_toggle_seq.selected_pin   = this.select_input;
      pin_toggle_seq.num_of_toggles = 10;
      pin_toggle_seq.half_period_ns = 50;
 
-     `uvm_info("COUNTER_MODE_TEST", "Toggle selected input", UVM_NONE)
-     pin_toggle_seq.start(dig_env.pin_sequnecer);
+     `uvm_info("COUNTER_MODE_TEST", $sformatf("Toggle selected input - output_o BEFORE = %b", dig_cfg.dig_vif.output_o), UVM_NONE)
+     pin_toggle_seq.start(dig_env.pin_toggle_agt.sequencer);
+     `uvm_info("COUNTER_MODE_TEST", $sformatf("Toggle selected input done - output_o AFTER = %b", dig_cfg.dig_vif.output_o), UVM_NONE)
    endtask : toggle_selected_input
 
    task main_phase(uvm_phase phase);
@@ -69,6 +76,9 @@
 
      if(!this.randomize())
        `uvm_error(get_name(),"ERROR: Randomize failed!")
+
+     `uvm_info("COUNTER_MODE_TEST", $sformatf("Randomized: select_input=%0d select_trigger=%0d out_function=%0d select_capture_event=%0d",
+                                               select_input, select_trigger, out_function, select_capture_event), UVM_NONE)
 
      `uvm_info("COUNTER_MODE_TEST", "Release reset", UVM_NONE)
      drive_reset(10,TIME_LENGTH);

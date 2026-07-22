@@ -21,8 +21,18 @@ interface ifx_dig_interface (
     input bit output_o
   );
 
-  // TODO DAY6: Add SVA assertions to check the reset values of the outputs
-  
+  property p_output_o_reset_value;
+    @(posedge clk_i) if($rose(rstn_i)) (output_o == 1'b0) ;
+                    
+  endproperty
+
+  property p_rdata_o_reset_value;
+    @(posedge clk_i) if($rose(rstn_i)) (rdata_o == 0) ;
+  endproperty
+
+  a_output_o_reset_value: assert property (p_output_o_reset_value);
+  a_rdata_o_reset_value:  assert property (p_rdata_o_reset_value);
+
   initial begin
     inputs_i = 0;
     #2ms;

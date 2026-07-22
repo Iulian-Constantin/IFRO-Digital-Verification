@@ -10,12 +10,99 @@ task collect_coverage();
         if(configured_mode == PWM_MODE)
           dcov_00_pwm_configuration.sample();
       end
+
+    forever @(configured_mode, configured_input_select_b) begin
+        dcov_01_input_selection_per_mode.sample();
+      end
+
+    forever @(configured_mode, configured_trigger_selection, configured_capture_selection) begin
+        if(configured_mode inside {COUNTER_MODE, TIMER_MODE})
+          dcov_02_trigger_selection_per_mode.sample();
+      end
+
+    forever @(configured_mode, configured_capture_selection) begin
+        if(configured_mode inside {COUNTER_MODE, TIMER_MODE})
+          dcov_03_capture_selection_per_mode.sample();
+      end
+
+    forever @(configured_mode, reg_write_e) begin
+        if(configured_mode inside {COUNTER_MODE, TIMER_MODE})
+          dcov_04_out_function_per_mode.sample();
+      end
   join
 endtask
 
-// TODO DAY6: Add covergroup proving that each input slecetion was used in all available modes.
+covergroup dcov_03_capture_selection_per_mode with function sample();
+  option.name         = "dcov_03_capture_selection_per_mode";
+  option.per_instance = 1;
 
-// TODO DAY6: Add more covergroups that you see fit.
+  CAPTURE_SEL_cp: coverpoint configured_capture_selection {
+    bins CAPTURE[4] = {[0:3]};
+  }
+
+  MODE_cp: coverpoint configured_mode {
+    bins COUNTER_M = {COUNTER_MODE};
+    bins TIMER_M   = {TIMER_MODE};
+  }
+
+  CAPTURE_SEL_x_MODE_crs: cross CAPTURE_SEL_cp, MODE_cp;
+endgroup
+
+covergroup dcov_04_out_function_per_mode with function sample();
+  option.name         = "dcov_04_out_function_per_mode";
+  option.per_instance = 1;
+
+  OUT_FUNCTION_cp: coverpoint regblock.get_field_value("CNT_TIMER_MODE0", "out_function") {
+    bins PULSE  = {0};
+    bins TOGGLE = {1};
+  }
+
+  MODE_cp: coverpoint configured_mode {
+    bins COUNTER_M = {COUNTER_MODE};
+    bins TIMER_M   = {TIMER_MODE};
+  }
+
+  OUT_FUNCTION_x_MODE_crs: cross OUT_FUNCTION_cp, MODE_cp;
+endgroup
+
+covergroup dcov_02_trigger_selection_per_mode with function sample();
+  option.name         = "dcov_02_trigger_selection_per_mode";
+  option.per_instance = 1;
+
+  TRIGGER_SEL_cp: coverpoint configured_trigger_selection {
+    bins TRIGGER[4] = {[0:3]};
+  }
+
+  CAPTURE_SEL_cp: coverpoint configured_capture_selection {
+    bins CAPTURE[4] = {[0:3]};
+  }
+
+  MODE_cp: coverpoint configured_mode {
+    bins COUNTER_M = {COUNTER_MODE};
+    bins TIMER_M   = {TIMER_MODE};
+  }
+
+  TRIGGER_SEL_x_MODE_crs:        cross TRIGGER_SEL_cp, MODE_cp;
+  TRIGGER_SEL_x_CAPTURE_SEL_crs: cross TRIGGER_SEL_cp, CAPTURE_SEL_cp;
+endgroup
+
+covergroup dcov_01_input_selection_per_mode with function sample();
+  option.name         = "dcov_01_input_selection_per_mode";
+  option.per_instance = 1;
+
+  INPUT_SEL_cp: coverpoint configured_input_select_b {
+    bins INPUT[16] = {[0:15]};
+  }
+
+  MODE_cp: coverpoint configured_mode {
+    bins DISABLED_M = {DISABLED};
+    bins PWM_M      = {PWM_MODE};
+    bins COUNTER_M  = {COUNTER_MODE};
+    bins TIMER_M    = {TIMER_MODE};
+  }
+
+  INPUT_SEL_x_MODE_crs:     cross INPUT_SEL_cp, MODE_cp;
+endgroup
 
 covergroup dcov_00_pwm_configuration with function sample();
   option.name         = "dcov_00_pwm_configuration";

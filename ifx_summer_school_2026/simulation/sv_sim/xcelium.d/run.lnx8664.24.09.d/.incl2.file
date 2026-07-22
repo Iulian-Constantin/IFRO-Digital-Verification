@@ -56,6 +56,10 @@
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_pin_toggle.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_sequences.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_sequences.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_pin_toggle_driver.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_pin_toggle_driver.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_pin_toggle_agent.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_pin_toggle_agent.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_scoreboard.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/env/ifx_dig_golden_model.svh
@@ -74,3 +78,7 @@
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_hello_world.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_sfr_test.svh
 /home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_sfr_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_checker_coverage_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_checker_coverage_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_pwm_test.svh
+/home/student25/ifx_summer_school_2026/source/sv/timer_tb/include/tests/ifx_dig_pwm_test.svh

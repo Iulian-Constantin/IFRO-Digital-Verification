@@ -82,6 +82,7 @@ class ifx_dig_reg extends uvm_object;
     foreach(fields_list[idx]) begin
       value += (fields_list[idx].get_value() << fields_list[idx].get_lsb_possition());
     end
+    return value;
   endfunction
 
   function int get_address();
@@ -169,10 +170,10 @@ class ifx_dig_reg_PWM_MODE extends ifx_dig_reg;
     res[0].configure(.bit_size(2), .offset(10), .rst_value(0), .acc_type(RES));
 
     freq_selection = ifx_dig_field::type_id::create("freq_selection");
-    freq_selection.configure(.bit_size(2), .offset(13), .rst_value(0), .acc_type(RW));
+    freq_selection.configure(.bit_size(2), .offset(12), .rst_value(0), .acc_type(RW));
 
     res[1] = ifx_dig_field::type_id::create("res");
-    res[1].configure(.bit_size(2), .offset(15), .rst_value(0), .acc_type(RES));
+    res[1].configure(.bit_size(2), .offset(14), .rst_value(0), .acc_type(RES));
 
     fields_list = {duty_cycle,res[0], freq_selection, res[1]};
   endfunction

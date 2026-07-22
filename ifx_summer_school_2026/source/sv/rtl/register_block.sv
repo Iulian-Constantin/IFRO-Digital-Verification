@@ -72,5 +72,5 @@ localparam capture_valueaddr=3'b110;
             endcase
         end
     end
-    assign input_selection = ctrl0[3:0];
+    assign input_selection = cnt_mode0[3:0];
 endmodule
